@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/trevondsmall/.claude/hooks/lint.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DISPLAY=:0 notify-send 'Claude Code' 'Done — Claude has finished.' --icon=dialog-information 2>/dev/null; printf '\\a'"
+          }
+        ]
+      }
+    ]
+  }
+}
